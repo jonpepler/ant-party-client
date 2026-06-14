@@ -6,13 +6,9 @@ const options = [
     name: 'help',
     type: Boolean,
     description: 'Print this usage guide.'
-  },
-  {
-    name: 'server',
-    alias: 's',
-    type: String,
-    description: 'The Ant Party server to connect to. This defaults to the official ant-party.herokuapp.com, but you might like to host your own.'
   }
+  // The old `server` option is gone: games are joined peer-to-peer by
+  // gamecode over WebRTC, with no central server to point at.
 ]
 
 const args = commandLineArgs(options)
@@ -20,7 +16,7 @@ const args = commandLineArgs(options)
 const sections = [
   {
     header: 'Ant Party',
-    content: 'Connects to Ant Party servers to play games.'
+    content: 'Joins an Ant Party host peer-to-peer by gamecode to play games.'
   },
   {
     header: 'Options',

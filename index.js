@@ -3,8 +3,8 @@ const config = require('./util/config-loader')
 const connectionCheck = require('./util/connection-checker')
 const roomJoiner = require('./util/join-room')
 
-const io = require('socket.io-client')
-const socket = io(config.server)
+const Transport = require('./util/transport')
+const transport = new Transport()
 
 const { render } = require('ink')
 const React = require('react')
@@ -18,13 +18,14 @@ function startGame (gamecode) {
   render(React.createElement(Game, {
     config,
     gamecode,
-    connection: { io, socket }
+    connection: { socket: transport }
   }))
 }
 
 async function setup () {
-  await connectionCheck(config.server)
-  roomJoiner(socket, startGame)
+  // No central server to reach any more; joining is by gamecode over WebRTC.
+  await connectionCheck()
+  roomJoiner(transport, startGame)
 }
 
 const nodeCleanup = require('node-cleanup')

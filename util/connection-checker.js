@@ -1,20 +1,16 @@
 const ora = require('ora')
-const axios = require('axios')
 
-const check = async (host) => {
-  const spinner = ora(`Testing connection to ${host}...`).start()
-
-  const url = `${host}/api/v1/test`
-  try {
-    const { data } = await axios.get(url)
-    spinner.succeed(`Connected! ${data}`)
-  } catch (error) {
-    spinner.fail(`Failed to connect to ${url}:
-${error}
-    `)
-    process.exit()
-  } finally {
-    spinner.stop()
-  }
+// There is no longer a central Ant Party server to reach. Connectivity now
+// depends on reaching a public WebRTC signalling relay (Trystero default) and
+// then a browser host peer by gamecode.
+//
+// A real reachability probe against a public relay could live here, but those
+// relays are blocked in the build sandbox, so this is intentionally a light
+// informational stub. It resolves immediately so the join flow can proceed.
+const check = async () => {
+  const spinner = ora('Ready to join an Ant Party host by gamecode...').start()
+  spinner.succeed('Using WebRTC peer-to-peer transport')
+  spinner.stop()
 }
+
 module.exports = check

@@ -2,7 +2,10 @@
 
 # Ant Party Client
 
-Used to play Ant Party, on both the default server and any custom servers.
+Used to play Ant Party. The CLI joins a browser-based host peer-to-peer over
+WebRTC (via [Trystero](https://github.com/dmotz/trystero)) using a gamecode.
+There is no server URL to configure any more: the host runs in a browser tab
+and you connect to it by entering its gamecode.
 
 ## usage
 
@@ -10,11 +13,7 @@ Used to play Ant Party, on both the default server and any custom servers.
 npx ant-party
 ```
 
-or
-
-```
-npx ant-party -s https://mycustom.server
-```
+You will be prompted for a gamecode (shown by the browser host) and your name.
 
 ## contributing
 

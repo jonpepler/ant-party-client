@@ -57,7 +57,7 @@ class Game extends React.Component {
     return (
       <Box flexDirection="column" height="100%">
         <Text>Ant Party: Game {gamecode}</Text>
-        <Text>Socket ID: {this.props.connection.socket.id}</Text>
+        <Text>Peer ID: {this.props.connection.socket.id}</Text>
         <Text>Game Started: {this.state.gameStarted ? 'Yes' : 'No'}</Text>
 
         <Box>
@@ -93,7 +93,6 @@ Game.propTypes = {
   gamecode: PropTypes.string.isRequired,
   config: PropTypes.object.isRequired,
   connection: PropTypes.shape({
-    io: PropTypes.func.isRequired,
     socket: PropTypes.object.isRequired
   })
 }
